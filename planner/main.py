@@ -3,8 +3,9 @@
 import sys
 import os
 
-# Ensure the planner/ directory is on sys.path
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+# Ensure the planner/ directory is on sys.path (skip when frozen by PyInstaller)
+if not getattr(sys, 'frozen', False):
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from PyQt6.QtWidgets import QApplication
 from PyQt6.QtCore import Qt

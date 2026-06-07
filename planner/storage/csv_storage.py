@@ -11,15 +11,21 @@ from typing import List
 
 import sys
 
-_PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-_PLANNER_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, _PLANNER_DIR)
+# When frozen by PyInstaller, exe's directory is the base;
+# otherwise use the project structure (planner/storage/ -> planner/ -> project root)
+if getattr(sys, 'frozen', False):
+    _PLANNER_DIR = os.path.dirname(sys.executable)
+    _BASE_DIR = _PLANNER_DIR
+else:
+    _PLANNER_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    sys.path.insert(0, _PLANNER_DIR)
+    _BASE_DIR = os.path.dirname(_PLANNER_DIR)
 
 from models.task import Task
 
 
-# Default CSV path: tasks.csv in the project root (parent of planner/)
-DEFAULT_CSV_PATH = os.path.join(_PROJECT_ROOT, "tasks.csv")
+# Default CSV path: tasks.csv next to the exe (frozen) or in project root (dev)
+DEFAULT_CSV_PATH = os.path.join(_BASE_DIR, "tasks.csv")
 
 
 def _parse_datetime(s: str) -> datetime:
